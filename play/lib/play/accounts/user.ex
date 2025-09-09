@@ -1,4 +1,4 @@
-defmodule Play.User do
+defmodule Play.Accounts.User do
   use Ecto.Schema
   import Ecto.Changeset
 
