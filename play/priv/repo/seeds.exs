@@ -1,4 +1,6 @@
-alias Play.{Repo, User}
+alias Play.Repo
+alias Play.Accounts.User
+
 Faker.start()
 
 Repo.delete_all(User)

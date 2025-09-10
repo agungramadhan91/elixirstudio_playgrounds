@@ -1,7 +1,7 @@
 import Config
 
 config :play, Play.Repo,
-  database: "play_repo",
+  database: "db_playground",
   username: "postgres",
   password: "postgres",
   hostname: "localhost"

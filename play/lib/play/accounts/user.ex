@@ -5,7 +5,8 @@ defmodule Play.Accounts.User do
   schema "users" do
     field :name, :string
     field :email, :string
-    field :age, :integer
+
+    has_one :profile, Play.Accounts.UserProfile
 
     timestamps()
   end
