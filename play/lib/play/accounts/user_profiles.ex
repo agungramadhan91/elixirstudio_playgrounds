@@ -2,7 +2,7 @@ defmodule Play.Accounts.UserProfile do
 	use Ecto.Schema
 	import Ecto.Changeset
 
-	scheme "user_profiles" do
+	schema "user_profiles" do
 		field :bio, :string
 		field :age, :integer
 		field :height, :integer
