@@ -9,13 +9,16 @@ Repo.delete_all(UserProfile)
 
 for _ <- 1..50 do
   user = Repo.insert!(%User{
-    name: Faker.Person.name(),
+    username: Faker.Person.first_name(),
     email: Faker.Internet.email(),
+    password_hash: "secret"
   })
 
   Repo.insert!(%UserProfile{
-    bio: Faker.Lorem.sentence(),
+    full_name: Faker.Person.name(),
+    bio: Faker.Person.title(),
     age: Enum.random(18..50),
+    address: Faker.Address.street_address(true),
     height: Enum.random(150..190),
     weight: Enum.random(50..90),
     user_id: user.id

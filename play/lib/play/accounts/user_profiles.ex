@@ -3,8 +3,10 @@ defmodule Play.Accounts.UserProfile do
 	import Ecto.Changeset
 
 	schema "user_profiles" do
+		field :full_name, :string
 		field :bio, :string
 		field :age, :integer
+		field :address, :string
 		field :height, :integer
 		field :weight, :integer
 
@@ -15,7 +17,7 @@ defmodule Play.Accounts.UserProfile do
 
 	def changeset(profile, attrs) do
 		profile
-		|> cast(attrs, [:bio, :age, :height, :weight, :user_id])
-		|> validate_required([:bio, :age, :height, :weight, :user_id])
+		|> cast(attrs, [:full_name, :bio, :age, :address, :height, :weight, :user_id])
+		|> validate_required([:full_name, :user_id])
 	end
 end

@@ -3,8 +3,9 @@ defmodule Play.Accounts.User do
   import Ecto.Changeset
 
   schema "users" do
-    field :name, :string
+    field :username, :string
     field :email, :string
+    field :password_hash, :string
 
     has_one :profile, Play.Accounts.UserProfile
 
@@ -13,9 +14,10 @@ defmodule Play.Accounts.User do
 
   def changeset(user, attrs) do
     user
-    |> cast(attrs, [:name, :email, :age])
-    |> validate_required([:name, :email])
+    |> cast(attrs, [:username, :email, :password_hash])
+    |> validate_required([:username, :email, :password_hash])
     |> validate_format(:email, ~r/@/)
     |> unique_constraint(:email)
+    |> unique_constraint(:username)
   end
 end
